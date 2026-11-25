@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ANTIGRAVITY — Kiryan | Performance & Recomposição</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="site-shell">
+    <!-- TOP HEADER BAR (No cliché SaaS sidebar) -->
+    <header class="top-nav">
+      <div class="top-nav-inner">
+        <div class="brand-lockup">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span class="brand-name">ANTIGRAVITY</span>
+          <span class="brand-edition">KIRYAN / 26</span>
+        </div>
+
+        <nav class="nav-pills" id="navMenu" aria-label="Navegação principal">
+          <button class="nav-item active" data-tab="dashboard">Hoje</button>
+          <button class="nav-item" data-tab="workouts">Treinos</button>
+          <button class="nav-item" data-tab="diet">Dieta</button>
+          <button class="nav-item" data-tab="protocol">Protocolo</button>
+          <button class="nav-item" data-tab="body">Corpo</button>
+          <button class="nav-item" data-tab="medical">Médica</button>
+        </nav>
+
+        <div class="top-controls">
+          <div class="date-switcher">
+            <button class="icon-btn" id="btnPrevDay" title="Dia anterior" aria-label="Dia anterior">‹</button>
+            <input type="date" id="activeDateInput" aria-label="Selecionar data" />
+            <button class="icon-btn" id="btnNextDay" title="Próximo dia" aria-label="Próximo dia">›</button>
+            <button class="btn-today" id="btnToday">Hoje</button>
+          </div>
+
+          <button class="icon-btn theme-btn" id="btnThemeToggle" title="Alternar tema Carbono / Papel Suíço" aria-label="Alternar tema">
+            ◐
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- SUB-BAR: PAGE META + DB STATUS + BACKUP -->
+    <div class="meta-strip">
+      <div class="meta-strip-inner">
+        <div class="meta-left">
+          <span class="meta-date-label" id="activeDayBadge">HOJE</span>
+          <span class="meta-sep">/</span>
+          <span class="meta-page-title" id="pageTitle">Painel de Controle</span>
+          <span class="meta-page-sub" id="pageSubtitle">Recomposição Limpa · Meta ≥ 68,0 kg muscular & tronco ≤ 5,5 kg</span>
+        </div>
+        <div class="meta-right">
+          <span class="db-pill" id="dbStatusPill" title="Onde seus dados são salvos">
+            <span class="db-dot"></span>
+            <span id="dbStatusText">Sincronizando...</span>
+          </span>
+          <button class="link-btn" id="btnExportBackup" title="Baixar arquivo JSON de backup">Exportar JSON</button>
+          <label class="link-btn" title="Importar backup JSON">
+            Importar
+            <input type="file" id="inputImportBackup" accept=".json" hidden />
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <!-- MAIN CANVAS -->
+    <main class="canvas-wrap" id="appContent">
+      <!-- Renderizado via js/app.js -->
+    </main>
+  </div>
+
+  <!-- FLOATING REST TIMER PILL -->
+  <div class="rest-timer-bar hidden" id="restTimerBar">
+    <div class="timer-dot"></div>
+    <div class="timer-info">
+      <span class="timer-label">DESCANSO</span>
+      <span class="timer-digits" id="timerDigits">01:30</span>
+    </div>
+    <div class="timer-controls">
+      <button class="btn-timer" data-add="-15">-15s</button>
+      <button class="btn-timer" data-add="15">+15s</button>
+      <button class="btn-timer-stop" id="btnStopTimer">Fechar</button>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <!-- SCRIPTS -->
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/charts.js"></script>
+  <script defer src="js/body3d.js"></script>
+  <script defer src="js/app.js"></script>
+</body>
+</html>

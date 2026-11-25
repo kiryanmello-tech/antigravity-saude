@@ -1,0 +1,184 @@
+{
+  "days": {
+    "2026-11-23": {
+      "meals": [
+        {
+          "id": "m-1795488327421",
+          "name": "Shake AntiGravity (300ml Leite + 15g Albumina + 20g Whey)",
+          "meal": "Pós-Treino",
+          "kcal": 345,
+          "protein": 35.5,
+          "carbs": 18,
+          "fat": 10.5
+        },
+        {
+          "id": "m-1795488328454",
+          "name": "Shake AntiGravity (300ml Leite + 15g Albumina + 20g Whey)",
+          "meal": "Pós-Treino",
+          "kcal": 345,
+          "protein": 35.5,
+          "carbs": 18,
+          "fat": 10.5
+        },
+        {
+          "id": "m-1795488328944",
+          "name": "Shake AntiGravity (300ml Leite + 15g Albumina + 20g Whey)",
+          "meal": "Pós-Treino",
+          "kcal": 345,
+          "protein": 35.5,
+          "carbs": 18,
+          "fat": 10.5
+        },
+        {
+          "id": "m-1795488338482",
+          "name": "3 Ovos Inteiros Mexidos/Cozidos",
+          "meal": "Almoço",
+          "kcal": 225,
+          "protein": 19,
+          "carbs": 1.5,
+          "fat": 15
+        },
+        {
+          "id": "m-1795488339128",
+          "name": "3 Ovos Inteiros Mexidos/Cozidos",
+          "meal": "Almoço",
+          "kcal": 225,
+          "protein": 19,
+          "carbs": 1.5,
+          "fat": 15
+        },
+        {
+          "id": "m-1795488343720",
+          "name": "Pão de Fermentação Natural (2 fatias / 80g)",
+          "meal": "Almoço",
+          "kcal": 205,
+          "protein": 7,
+          "carbs": 40,
+          "fat": 1.5
+        },
+        {
+          "id": "m-1795488345556",
+          "name": "Peito de Frango Grelhado (180g pronto)",
+          "meal": "Almoço",
+          "kcal": 295,
+          "protein": 56,
+          "carbs": 0,
+          "fat": 6.5
+        }
+      ],
+      "waterMl": 4000,
+      "protocolDone": {},
+      "workoutDraft": null,
+      "sleepHours": "",
+      "sleepQuality": 0,
+      "bpSys": "",
+      "bpDia": "",
+      "dailyNote": ""
+    },
+    "2026-11-24": {
+      "meals": [
+        {
+          "id": "m-1795539038923",
+          "name": "Shake AntiGravity (300ml Leite + 15g Albumina + 20g Whey)",
+          "meal": "Pós-Treino",
+          "kcal": 345,
+          "protein": 35.5,
+          "carbs": 18,
+          "fat": 10.5
+        },
+        {
+          "id": "m-1795539039410",
+          "name": "Shake AntiGravity (300ml Leite + 15g Albumina + 20g Whey)",
+          "meal": "Pós-Treino",
+          "kcal": 345,
+          "protein": 35.5,
+          "carbs": 18,
+          "fat": 10.5
+        },
+        {
+          "id": "m-1795539039854",
+          "name": "Shake AntiGravity (300ml Leite + 15g Albumina + 20g Whey)",
+          "meal": "Pós-Treino",
+          "kcal": 345,
+          "protein": 35.5,
+          "carbs": 18,
+          "fat": 10.5
+        },
+        {
+          "id": "m-1795539049420",
+          "name": "3 Ovos Inteiros Mexidos/Cozidos",
+          "meal": "Almoço",
+          "kcal": 225,
+          "protein": 19,
+          "carbs": 1.5,
+          "fat": 15
+        },
+        {
+          "id": "m-1795539050886",
+          "name": "Pão de Fermentação Natural (2 fatias / 80g)",
+          "meal": "Almoço",
+          "kcal": 205,
+          "protein": 7,
+          "carbs": 40,
+          "fat": 1.5
+        }
+      ],
+      "waterMl": 2500,
+      "protocolDone": {},
+      "workoutDraft": null,
+      "sleepHours": "",
+      "sleepQuality": 0,
+      "bpSys": "",
+      "bpDia": "",
+      "dailyNote": ""
+    }
+  },
+  "workoutHistory": [
+    {
+      "id": "w-1795488318940",
+      "date": "2026-11-23",
+      "dayOfWeek": 1,
+      "workoutKey": "extra-tonus-full",
+      "title": "Tonus Gym — Full Body",
+      "type": "Tonus Gym",
+      "durationMin": 50,
+      "kcalBurned": 650,
+      "notes": "",
+      "totalVolumeKg": 0,
+      "exercises": []
+    }
+  ],
+  "lastWeights": {},
+  "customFoods": [],
+  "biometrics": [
+    {
+      "id": "bio-baseline",
+      "date": "2026-11-20",
+      "weight": 90.5,
+      "trunkFat": 9.2,
+      "muscle": 68,
+      "bpSys": null,
+      "bpDia": null,
+      "sleepHours": null,
+      "sleepQuality": null,
+      "note": "Baseline RelaxFit (Master Plan)"
+    }
+  ],
+  "medicalDone": {},
+  "checkpointsDone": {},
+  "injectablesLog": [],
+  "measurements": {
+    "armR": "",
+    "forearmR": "",
+    "armL": "",
+    "forearmL": "",
+    "chest": "",
+    "waist": "",
+    "abdomen": "",
+    "thighR": "",
+    "calfR": "",
+    "thighL": "",
+    "calfL": "",
+    "updatedAt": ""
+  }
+}
