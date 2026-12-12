@@ -76,6 +76,39 @@ window.AG_DATA = {
 
   exams: [
     {
+      category: "Painel Hematológico & Ferro",
+      date: "11/12/2026",
+      status: "Atenção à Ferritina",
+      items: [
+        { name: "Hemoglobina", value: "15,6 g/dL (Ref: 13,0–17,0 | Set/26: 14,7 — faixa segura para TRT)", badge: "ok" },
+        { name: "Hematócrito", value: "45,2% (Ref: 40,0–50,0% | Set/26: 44,0% — seguro, seguir monitorando)", badge: "ok" },
+        { name: "Leucócitos & Plaquetas", value: "8.890 /µL e 373.000 /µL (Série branca e plaquetas normais)", badge: "ok" },
+        { name: "Ferritina Sérica", value: "36,1 ng/mL (Ref: 22–322 | Pico 139,5 em Set/26 foi pós-ferro IV; estoque caiu rápido — reavaliar c/ Dra. Cintia)", badge: "warn" }
+      ]
+    },
+    {
+      category: "Perfil Lipídico",
+      date: "11/12/2026",
+      status: "LDL Ótimo · HDL Baixo",
+      items: [
+        { name: "Colesterol Total", value: "120,0 mg/dL (Ref: < 190 | Menor marca do histórico vs. 157 em Set/26)", badge: "ok" },
+        { name: "LDL-C & Não-HDL", value: "LDL 68 mg/dL | Não-HDL 83 mg/dL (Excelente resposta à Rosuvastatina)", badge: "ok" },
+        { name: "Triglicérides & VLDL", value: "TG 73,0 mg/dL | VLDL 15 mg/dL (Melhor marca histórica; TG/HDL = 1,97)", badge: "ok" },
+        { name: "HDL - Colesterol", value: "37 mg/dL (Ref: > 40 | Queda 60 → 50 → 37: Testo suprafisiológica + corte de gorduras/azeite; CT/HDL 3,24 e LDL/HDL 1,84 seguem ótimos)", badge: "warn" }
+      ]
+    },
+    {
+      category: "Painel Hormonal",
+      date: "11/12/2026",
+      status: "Ajustar c/ Médica",
+      items: [
+        { name: "Testosterona Total", value: "1.346,4 ng/dL (Coleta 5 dias pós-Enantato = já perto do vale; dose suprafisiológica — avaliar ajuste c/ Dra. Cintia)", badge: "warn" },
+        { name: "Estradiol (E2)", value: "50,7 pg/mL (Ref: ≤ 39,8 | Relato de sono ruim/curto; avaliar redução da dose de Testo para baixar E2 e melhorar sono)", badge: "warn" },
+        { name: "LH & FSH", value: "LH 0,2 mUI/mL | FSH 0,5 mUI/mL (Eixo HPT suprimido — esperado na TRT exógena)", badge: "warn" },
+        { name: "DHT", value: "Resultado pendente no laboratório (Set/26: 481 pg/mL)", badge: "warn" }
+      ]
+    },
+    {
       category: "Ultrassonografia de Abdome Total",
       date: "Maio / 2026",
       status: "Normal",
@@ -86,32 +119,14 @@ window.AG_DATA = {
         { name: "Rins (D e E)", value: "Preservados, sem litíase ou hidronefrose", badge: "ok" },
         { name: "Baço & Aorta Abdominal", value: "Sem alterações estruturais", badge: "ok" }
       ]
-    },
-    {
-      category: "Painel Hematológico & Ferro",
-      date: "Setembro / 2026",
-      status: "Ótimo",
-      items: [
-        { name: "Hemoglobina", value: "14,7 g/dL (Faixa ideal, sem hemoconcentração)", badge: "ok" },
-        { name: "Hematócrito", value: "44,0% (Perfil seguro para TRT/Enantato)", badge: "ok" },
-        { name: "Ferritina Sérica", value: "139,5 ng/mL (Recuperada vs. 23,2 anterior)", badge: "ok" }
-      ]
-    },
-    {
-      category: "Painel Hormonal & Metabólico",
-      date: "Setembro / 2026",
-      status: "Otimizado",
-      items: [
-        { name: "Testosterona Total", value: "796,6 ng/dL (Nível fisiológico otimizado via TRT)", badge: "ok" },
-        { name: "DHT", value: "481 pg/mL (Sob controle, sem conversão excessiva)", badge: "ok" },
-        { name: "Estradiol (E2)", value: "43,8 pg/mL (Ref: 39,8 — proteção articular/cardio, sem ginecomastia)", badge: "warn" }
-      ]
     }
   ],
 
   medicalChecklist: [
     { id: "mc1", title: "Duplicidade de CoQ10", desc: "Definir entre CavaQ10 50 mg (alta absorção) vs. CoQ10 150 mg + Ômega 3.", done: false },
-    { id: "mc2", title: "Descontinuação do Ferro Quelato", desc: "Avaliar suspensão do Ferro diário, pois a Ferritina atingiu 139,5 ng/mL.", done: false },
+    { id: "mc2", title: "Ferritina Pós-Ferro IV (139,5 → 36,1 ng/mL)", desc: "Pico de Set/26 foi do ferro endovenoso; estoque caiu em 3 meses com TRT + treinos. Avaliar manutenção oral/investigação com Dra. Cintia.", done: false },
+    { id: "mc8", title: "Ajuste de TRT, Sono Ruim & HDL 37", desc: "Coleta feita 5 dias pós-Enantato ainda deu 1.346 ng/dL (vale alto) + E2 50,7 + sono curto/ruim + HDL 37. Avaliar ajuste de dose/frequência com Dra. Cintia.", done: false },
+    { id: "mc9", title: "Conferir DHT Pendente (Laudo 11/12/2026)", desc: "Assim que o Frischmann liberar o DHT, registrar no painel e enviar à Dra. Cintia.", done: false },
     { id: "mc3", title: "Separar Manipulado 1 (Sono)", desc: "Passar D3 5000UI + K2 + Complexo B para manhã/almoço e deixar Magnésio Glicinato puro (300–400mg) à noite.", done: false },
     { id: "mc4", title: "Auditoria de Rótulos (Zinco & Mounjaro)", desc: "Confirmar Zinco 7 mg (vs. 0,7 mg) e Mounjaro 2,5 mg/sem (vs. 25 mg).", done: false },
     { id: "mc5", title: "Avaliar Creatina Monohidratada (5g/dia)", desc: "Confirmar inclusão para blindar massa muscular em déficit com 7 dias de treino.", done: false },
@@ -416,7 +431,7 @@ window.AG_DATA = {
       title: "Vitamina C + Ferro Quelato (até revisão médica)",
       category: "Suplemento",
       sleepImpact: "ok",
-      note: "Aguardar 1h antes/depois sem café, chá, matcha ou leite. Validar suspensão com a Dra. Cintia (ferritina 139,5)."
+      note: "Aguardar 1h antes/depois sem café, chá, matcha ou leite. ATUALIZAÇÃO 11/12: ferritina caiu para 36,1 ng/mL — manter até revisão com a Dra. Cintia."
     },
     {
       id: "p4",

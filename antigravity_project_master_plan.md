@@ -32,15 +32,25 @@
 * **Rins (Direito e Esquerdo):** Tópicos, dimensões preservadas, boa relação corticomedular, sem litíase ou hidronefrose.
 * **Baço e Aorta Abdominal:** Sem alterações estruturais.
 
-### B. Painel Hematológico & Estoques de Ferro (Setembro / 2026)
-* **Hemoglobina:** $14,7\text{ g/dL}$ (Faixa ideal, sem hemoconcentração).
-* **Hematócrito:** $44,0\%$ (Perfil seguro para uso de TRT/Enantato).
-* **Ferritina Sérica:** $139,5\text{ ng/mL}$ (Recuperação completa em relação ao baseline anterior de $23,2\text{ ng/mL}$).
+### B. Painel Hematológico & Estoques de Ferro (11/12/2026 — Frischmann Aisengart)
+* **Eritrócitos:** $4,88 \times 10^6/\mu\text{L}$ (Ref: $4,50 - 5,50$).
+* **Hemoglobina:** $15,6\text{ g/dL}$ (Ref: $13,0 - 17,0$ | Set/26: $14,7\text{ g/dL}$ — faixa segura para TRT).
+* **Hematócrito:** $45,2\%$ (Ref: $40,0 - 50,0\%$ | Set/26: $44,0\%$ — seguro, seguir monitorando).
+* **Série Branca & Plaquetas:** Leucócitos $8.890/\mu\text{L}$ (diferencial normal) e Plaquetas $373.000/\mu\text{L}$ (normais).
+* **Ferritina Sérica:** ⚠️ **$36,1\text{ ng/mL}$** (Ref: $22,0 - 322,0$ | Histórico: $31,9 \to 30,9 \to 23,2 \to 139,5 \to 36,1$). O pico de $139,5$ em Set/26 ocorreu após reposição de ferro endovenoso; o consumo rápido com TRT + treinos pede reavaliação com a Dra. Cintia.
 
-### C. Painel Hormonal & Metabólico (Setembro / 2026)
-* **Testosterona Total:** $796,6\text{ ng/dL}$ (Nível fisiológico otimizado via TRT).
-* **DHT (Dihidrotestosterona):** $481\text{ pg/mL}$ (Sob controle, sem conversão excessiva).
-* **Estradiol ($E_2$):** $43,8\text{ pg/mL}$ (Levemente acima da referência de $39,8\text{ pg/mL}$, mantendo proteção articular e cardiovascular favorável sem ginecomastia).
+### C. Perfil Lipídico (11/12/2026 — Frischmann Aisengart)
+* **Colesterol Total:** $120,0\text{ mg/dL}$ (Ref: $< 190$ | Set/26: $157,0$ — menor valor histórico).
+* **LDL-C (calculado):** $68\text{ mg/dL}$ (Set/26: $89$ — excelente resposta à Rosuvastatina 10 mg).
+* **Não-HDL:** $83\text{ mg/dL}$ | **VLDL:** $15\text{ mg/dL}$ (melhor marca histórica).
+* **Triglicérides:** $73,0\text{ mg/dL}$ (Ref: $< 150$ | Set/26: $85,0$ — melhor marca histórica; razão TG/HDL $= 1,97$, CT/HDL $= 3,24$, LDL/HDL $= 1,84$).
+* **HDL-Colesterol:** ⚠️ **$37\text{ mg/dL}$** (Ref: $> 40$ | Histórico: $60 \to 53 \to 55 \to 50 \to 37$). Queda explicada pela soma de Testosterona suprafisiológica + corte excessivo de gorduras boas/azeite na dieta.
+
+### D. Painel Hormonal (11/12/2026 — Frischmann Aisengart)
+* **Testosterona Total:** ⚠️ **$1.346,4\text{ ng/dL}$** (Ref 22–49 anos: $164,94 - 753,38$ | Set/26: $796,6$ — repetido e confirmado). **Coleta realizada 5 dias após aplicação do Enantato** (já próximo do vale), confirmando dose semanal suprafisiológica.
+* **Estradiol ($E_2$):** ⚠️ **$50,7\text{ pg/mL}$** (Ref $> 21$ anos: até $39,8$ | Set/26: $43,8$ — relação T/E2 $\approx 26,5$). Relato de **sono curto e de baixa qualidade** — avaliar com a Dra. Cintia ajuste de dose/frequência da TRT.
+* **LH:** ⚠️ **$0,2\text{ mUI/mL}$** (Ref: $1,5 - 9,3$ | Set/26: $4,4$) e **FSH:** ⚠️ **$0,5\text{ mUI/mL}$** (Ref: $1,4 - 18,1$ | Set/26: $3,2$) — supressão esperada do eixo HPT pela TRT exógena.
+* **DHT (Dihidrotestosterona):** *Pendente de liberação pelo laboratório* (Set/26: $481\text{ pg/mL}$).
 
 ---
 
@@ -160,7 +170,9 @@
 ## 📋 6. Checklist de Alinhamento Médico (Dra. Cintia Sayuri)
 
 * [ ] **Duplicidade de CoQ10:** Definir utilização entre CavaQ10 $50\text{ mg}$ (alta absorção) vs. CoQ10 $150\text{ mg}$ + Ômega 3.
-* [ ] **Descontinuação do Ferro Quelato:** Avaliar suspensão do Ferro diário, visto que a Ferritina atingiu $139,5\text{ ng/mL}$ (faixa normofuncional).
+* [ ] **Ferritina em Queda ($139,5 \to 36,1\text{ ng/mL}$ em 11/12/2026):** Reverter plano anterior de suspender Ferro Quelato; investigar queda (consumo pela eritropoiese da TRT / histórico baixo) e definir manutenção da reposição.
+* [ ] **Revisão de Dose/Timing da TRT (Exame 11/12/2026):** Testosterona Total em $1.346,4\text{ ng/dL}$, Estradiol em $50,7\text{ pg/mL}$, LH $0,2$ / FSH $0,5$ e queda do HDL ($50 \to 37\text{ mg/dL}$). Informar à Dra. Cintia quantos dias após a aplicação do Enantato foi feita a coleta.
+* [ ] **DHT Pendente:** Anexar resultado assim que o laboratório liberar.
 * [ ] **Auditoria de Rótulos:**
   * Zinco: Confirmar se a cápsula é de $7\text{ mg}$ (corrigindo anotação de $0,7\text{ mg}$).
   * Mounjaro: Confirmar dose inicial de $2,5\text{ mg/semana}$ (corrigindo anotação de $25\text{ mg}$).
