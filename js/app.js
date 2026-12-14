@@ -7,7 +7,8 @@
   const STORE = window.AG_STORAGE;
   const CHARTS = window.AG_CHARTS;
 
-  let state = STORE.load();
+  const CLOUD = window.AG_CLOUD;
+  let state = STORE.defaultState();
   let activeDate = STORE.todayISO();
   let activeTab = "dashboard";
   // Pode ser "day-1".."day-0" OU "extra-tonus", "extra-spinning", "extra-futebol", "extra-custom", etc.
@@ -140,20 +141,22 @@
     STORE.save(state);
   }
 
-  function updateDbBadge(mode) {
+  const SYNC_LABELS = {
+    saved: ["Sincronizado", "Salvo na nuvem. Aparece igual no celular e no PC."],
+    saving: ["Salvando…", "Enviando para a nuvem."],
+    offline: ["Sem internet", "Salvo neste aparelho. Envia sozinho quando a internet voltar."],
+    error: ["Erro ao salvar", "Não consegui salvar na nuvem; vou tentar de novo em instantes."]
+  };
+  function updateSyncBadge(status) {
     const textEl = document.getElementById("dbStatusText");
     const pillEl = document.getElementById("dbStatusPill");
     if (!textEl || !pillEl) return;
-    if (mode === "file") {
-      textEl.textContent = "DB Local: db/antigravity_db.json";
-      pillEl.title = "Seus dados são salvos automaticamente no arquivo db/antigravity_db.json na pasta Saude Kiko (OneDrive).";
-    } else {
-      textEl.textContent = "Navegador (localStorage)";
-      pillEl.title = "Salvo localmente neste navegador. Use Exportar JSON para backup manual.";
-    }
+    const [label, title] = SYNC_LABELS[status] || SYNC_LABELS.saved;
+    textEl.textContent = label;
+    pillEl.title = title;
+    pillEl.dataset.status = status;
   }
-
-  STORE.setModeListener(updateDbBadge);
+  CLOUD.onStatus(updateSyncBadge);
 
   function getSeason2026Stats() {
     const base = DATA.season2026;
@@ -312,13 +315,14 @@
     return dayData.workoutDraft;
   }
 
+  const UI = () => DATA.ui || {};
   const TAB_META = {
-    dashboard: { title: "Painel de Controle", sub: "Recomposição Limpa · Meta ≥ 68,0 kg muscular & tronco ≤ 5,5 kg" },
+    get dashboard() { return { title: "Painel de Controle", sub: UI().dashSub || "" }; },
     workouts: { title: "Treinos & Modalidades", sub: "Siga a planilha ou escolha Tonus Gym, Spinning, Futebol, Cardio ou Treino Livre em qualquer dia" },
-    diet: { title: "Dieta & Proteína", sub: "Meta proteica: 175–185 g/dia · Estratégia otimizada para Mounjaro" },
+    get diet() { return { title: "Dieta & Proteína", sub: UI().dietSub || "" }; },
     protocol: { title: "Protocolo & Sono", sub: "Medicação, suplementação, corte de cafeína (14h) e pressão arterial" },
-    body: { title: "Bioimpedância & Metas", sub: "Baseline RelaxFit (20/11/2026) → Meta Fev/2027" },
-    medical: { title: "Exames & Médica", sub: "Alinhamento clínico — Dra. Cintia Sayuri Machado" }
+    get body() { return { title: "Bioimpedância & Metas", sub: UI().bodySub || "" }; },
+    get medical() { return { title: "Exames & Médica", sub: UI().medicalSub || "" }; }
   };
 
   function updateHeader() {
@@ -355,9 +359,8 @@
     const protoPct = Math.min(100, (protocolDone / protocolCount) * 100);
     const dailyScore = calcDailyScore(activeDate);
 
-    const latestBio = state.biometrics[state.biometrics.length - 1] || { weight: 90.5, trunkFat: 9.2, muscle: 68.0 };
-    const trunkVal = latestBio.trunkFat != null ? Number(latestBio.trunkFat) : 9.2;
-    const muscleVal = latestBio.muscle != null ? Number(latestBio.muscle) : 68.0;
+    const latestBio = state.biometrics[state.biometrics.length - 1] || {};
+    const fmtKg = (v) => (v != null && v !== "" && !isNaN(Number(v)) ? Number(v).toFixed(1) + "kg" : "—");
 
     return `
       <div class="stack-xl">
@@ -493,23 +496,21 @@
             <div class="grid-3">
               <div class="block-card">
                 <span class="eyebrow">PESO ATUAL</span>
-                <div class="kpi-num" style="font-size:26px;">${Number(latestBio.weight).toFixed(1)}kg</div>
-                <div class="panel-sub">Meta: 82–84 kg</div>
+                <div class="kpi-num" style="font-size:26px;">${fmtKg(latestBio.weight)}</div>
+                <div class="panel-sub">Meta: ${UI().weightGoal || "—"}</div>
               </div>
               <div class="block-card" style="border-color:var(--signal);">
                 <span class="eyebrow" style="color:var(--signal)">TRONCO (ALVO)</span>
-                <div class="kpi-num big-num-signal" style="font-size:26px;">${trunkVal.toFixed(1)}kg</div>
-                <div class="panel-sub">Meta: ≤ 5,5 kg</div>
+                <div class="kpi-num big-num-signal" style="font-size:26px;">${fmtKg(latestBio.trunkFat)}</div>
+                <div class="panel-sub">Meta: ${UI().trunkGoal || "—"}</div>
               </div>
               <div class="block-card">
                 <span class="eyebrow">MÚSCULO</span>
-                <div class="kpi-num" style="font-size:26px;">${muscleVal.toFixed(1)}kg</div>
-                <div class="panel-sub">Meta: ≥ 68,0 kg</div>
+                <div class="kpi-num" style="font-size:26px;">${fmtKg(latestBio.muscle)}</div>
+                <div class="panel-sub">Meta: ${UI().muscleGoal || "—"}</div>
               </div>
             </div>
-            <div class="notice">
-              <strong>Sono & Mounjaro:</strong> Corte de cafeína/Matcha até <strong>14:00</strong>. Venvanse entre <strong>06:30–07:00</strong> para compensar o esvaziamento gástrico lento.
-            </div>
+            ${UI().dashNotice ? `<div class="notice">${UI().dashNotice}</div>` : ""}
           </section>
 
           <section class="panel stack-sm">
@@ -1029,12 +1030,7 @@
     return `
       <div class="stack-xl">
         <div class="grid-2">
-          <div class="notice">
-            <strong>Regra do Matcha (Sono):</strong> 5g de Matcha têm 100–175 mg de cafeína. Tome no máximo até <strong>14:00</strong>. Treinando à tarde/noite, faça o Shake AntiGravity <strong>sem Matcha</strong>.
-          </div>
-          <div class="notice notice-signal">
-            <strong>Manipulado 1 (D3 + Complexo B + Mg):</strong> Se perceber sono leve/agitado, teste mover para o almoço e peça à Dra. Cintia para separar o Magnésio Glicinato puro para a noite.
-          </div>
+          ${(UI().protocolNotices || []).map((n, i) => `<div class="notice ${i % 2 ? "notice-signal" : ""}">${n}</div>`).join("")}
         </div>
 
         <section class="panel stack-md">
@@ -1153,7 +1149,7 @@
             <div>
               <span class="eyebrow">RAZÃO M / G</span>
               <div class="kpi-num" style="font-size:26px;">${ratio}×</div>
-              <div class="panel-sub">${seg.primaryTarget ? "Meta: ≤ 5,5 kg" : "Perfil excelente"}</div>
+              <div class="panel-sub">${seg.primaryTarget ? "Meta: " + (UI().trunkGoal || "—") : "Perfil excelente"}</div>
             </div>
           </div>
 
@@ -1244,7 +1240,7 @@
         <span class="tag" id="stageCamLabel" style="background:rgba(14,17,21,0.82); backdrop-filter:blur(10px);">${label}</span>
         ${selectedBodySegment !== "overview"
           ? `<button type="button" class="cam-btn active" data-action="select-body-segment" data-seg="overview">← Visão Geral</button>`
-          : `<span class="tag tag-volt" style="background:rgba(14,17,21,0.82);">ARRASTE OU CLIQUE NO CORPO</span>`}
+          : ``}
       `;
     }
 
@@ -1266,9 +1262,9 @@
             <div class="panel-header" style="margin-bottom:0;">
               <div>
                 <span class="eyebrow">EVOLUÇÃO</span>
-                <div class="panel-title">Curva de Peso (Meta 82–84 kg)</div>
+                <div class="panel-title">Curva de Peso${UI().weightGoal ? " (Meta " + UI().weightGoal + ")" : ""}</div>
               </div>
-              <span class="tag">TMB 1942 KCAL</span>
+              ${UI().bmrTag ? `<span class="tag">${UI().bmrTag}</span>` : ""}
             </div>
             ${CHARTS.evolutionChart(state.biometrics)}
           </section>
@@ -1277,9 +1273,9 @@
             <div class="panel-title">Nova Pesagem / Bioimpedância</div>
             <form id="biometricsForm" class="stack-sm">
               <div class="form-row">
-                <div class="field"><label>Peso (kg) *</label><input type="number" step="0.1" name="weight" required placeholder="${latest.weight || 90.5}" /></div>
-                <div class="field"><label>Gordura Tronco (kg)</label><input type="number" step="0.1" name="trunkFat" placeholder="${latest.trunkFat || 9.2}" /></div>
-                <div class="field"><label>Massa Muscular (kg)</label><input type="number" step="0.1" name="muscle" placeholder="${latest.muscle || 68.0}" /></div>
+                <div class="field"><label>Peso (kg) *</label><input type="number" step="0.1" name="weight" required placeholder="${latest.weight || ""}" /></div>
+                <div class="field"><label>Gordura Tronco (kg)</label><input type="number" step="0.1" name="trunkFat" placeholder="${latest.trunkFat || ""}" /></div>
+                <div class="field"><label>Massa Muscular (kg)</label><input type="number" step="0.1" name="muscle" placeholder="${latest.muscle || ""}" /></div>
               </div>
               <div class="field"><label>Observação</label><input type="text" name="note" placeholder="Pesagem matinal em jejum" /></div>
               <button type="submit" class="btn btn-volt btn-sm" style="align-self:flex-start;">Salvar em ${formatDateBR(activeDate)}</button>
@@ -1294,7 +1290,7 @@
               <div class="panel-title">Análise Segmentar & Medidas</div>
               <div class="panel-sub">Clique em qualquer região do corpo ou na lista para girar de lado, dar zoom e registrar medidas (cm)</div>
             </div>
-            <span class="tag tag-signal">ALVO PRIMÁRIO: TRONCO 9,2 KG (193%)</span>
+            ${UI().trunkTargetTag ? `<span class="tag tag-signal">${UI().trunkTargetTag}</span>` : ""}
           </div>
 
           <div class="body-split">
@@ -1311,7 +1307,7 @@
           <div class="panel-title">Metas Trimestrais (${DATA.profile.quarterLabel})</div>
           <table class="data-table">
             <thead>
-              <tr><th>Métrica</th><th>Baseline (20/11)</th><th>Meta</th><th>Estratégia</th></tr>
+              <tr><th>Métrica</th><th>${UI().baselineLabel || "Baseline"}</th><th>Meta</th><th>Estratégia</th></tr>
             </thead>
             <tbody>
               ${DATA.goals
@@ -1764,10 +1760,141 @@
     e.target.value = "";
   });
 
-  // Initial render + Sync com arquivo JSON local (db/antigravity_db.json)
-  render();
-  STORE.syncFromServer((serverState) => {
-    state = serverState;
+  // ==========================================================================
+  // LOGIN + CARGA DA NUVEM
+  // ==========================================================================
+  const gate = document.getElementById("authGate");
+  const authForm = document.getElementById("authForm");
+  const authMsg = document.getElementById("authMsg");
+  let authMode = "signin";
+
+  function showGate(mode) {
+    document.body.classList.add("is-locked");
+    gate.hidden = false;
+    gate.dataset.mode = mode; // "loading" | "login"
+  }
+  function hideGate() {
+    document.body.classList.remove("is-locked");
+    gate.hidden = true;
+  }
+  function setAuthMsg(text, kind) {
+    authMsg.textContent = text || "";
+    authMsg.dataset.kind = kind || "";
+  }
+
+  async function loadAndStart() {
+    showGate("loading");
+    let row = null;
+    try {
+      row = await CLOUD.fetchDoc();
+    } catch (err) {
+      console.error(err);
+      const cached = STORE.loadCache();
+      if (cached) {
+        state = cached;
+        hideGate();
+        render();
+        updateSyncBadge("offline");
+        return;
+      }
+      showGate("login");
+      setAuthMsg("Não consegui falar com a nuvem. Confira a internet e tente de novo.", "error");
+      return;
+    }
+
+    CLOUD.applyHealth(row && row.health);
+    const hasCloudState = row && row.state && row.state.days;
+    const legacy = STORE.legacyPending();
+    state = hasCloudState ? STORE.normalize(row.state) : STORE.defaultState();
+    if (legacy) {
+      // Primeiro login neste navegador: junta o que estava só aqui
+      state = STORE.mergeLegacy(state, legacy);
+      STORE.markLegacyMerged();
+    }
+    if (legacy || !hasCloudState) {
+      STORE.save(state);
+      CLOUD.flush();
+    } else {
+      updateSyncBadge("saved");
+    }
+    if ((!state.biometrics || state.biometrics.length === 0) && (DATA.baselineBiometrics || []).length) {
+      state.biometrics = JSON.parse(JSON.stringify(DATA.baselineBiometrics));
+    }
+    hideGate();
     render();
+  }
+
+  // Volta para o app (ou troca de aparelho): puxa o que for mais novo
+  document.addEventListener("visibilitychange", async () => {
+    if (document.visibilityState !== "visible" || !CLOUD.getUser()) return;
+    if (activeDate !== STORE.todayISO() && document.getElementById("activeDayBadge").textContent === "HOJE") {
+      activeDate = STORE.todayISO();
+    }
+    const row = await CLOUD.fetchIfNewer();
+    if (row && row.state) {
+      CLOUD.applyHealth(row.health);
+      state = STORE.normalize(row.state);
+      render();
+      showToast("Atualizado com o outro aparelho");
+    } else {
+      render();
+    }
   });
+
+  document.getElementById("authToggle").addEventListener("click", () => {
+    authMode = authMode === "signin" ? "signup" : "signin";
+    gate.dataset.auth = authMode;
+    document.getElementById("authSubmit").textContent = authMode === "signin" ? "Entrar" : "Criar conta";
+    document.getElementById("authToggle").textContent =
+      authMode === "signin" ? "Primeiro acesso? Criar conta" : "Já tenho conta. Entrar";
+    document.getElementById("authPassword").autocomplete = authMode === "signin" ? "current-password" : "new-password";
+    setAuthMsg("");
+  });
+
+  authForm.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const email = document.getElementById("authEmail").value.trim();
+    const password = document.getElementById("authPassword").value;
+    const btn = document.getElementById("authSubmit");
+    btn.disabled = true;
+    setAuthMsg(authMode === "signin" ? "Entrando…" : "Criando conta…");
+    try {
+      if (authMode === "signin") {
+        await CLOUD.signIn(email, password);
+        setAuthMsg("");
+        await loadAndStart();
+      } else {
+        const res = await CLOUD.signUp(email, password);
+        if (res.needsConfirmation) {
+          setAuthMsg("Conta criada. Confirme pelo link enviado ao seu e-mail e depois entre aqui.", "ok");
+        } else {
+          await loadAndStart();
+        }
+      }
+    } catch (err) {
+      const msg = /invalid login/i.test(err.message)
+        ? "E-mail ou senha incorretos."
+        : /not confirmed/i.test(err.message)
+          ? "E-mail ainda não confirmado. Abra o link que chegou no seu e-mail."
+          : err.message;
+      setAuthMsg(msg, "error");
+    } finally {
+      btn.disabled = false;
+    }
+  });
+
+  document.getElementById("btnSignOut").addEventListener("click", async () => {
+    await CLOUD.signOut();
+    state = STORE.defaultState();
+    document.getElementById("appContent").innerHTML = "";
+    setAuthMsg("");
+    showGate("login");
+  });
+
+  (async function boot() {
+    showGate("loading");
+    const user = await CLOUD.init();
+    if (user) await loadAndStart();
+    else showGate("login");
+  })();
 })();

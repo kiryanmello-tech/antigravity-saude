@@ -21,8 +21,11 @@ window.AG_CHARTS = (function () {
     const padB = 30;
 
     const weights = pts.map((p) => Number(p.weight));
-    const minW = Math.min(80.5, ...weights) - 1;
-    const maxW = Math.max(91.5, ...weights) + 1;
+    const ui = window.AG_DATA.ui || {};
+    const gMin = Number(ui.weightGoalMin) || Math.min(...weights);
+    const gMax = Number(ui.weightGoalMax) || Math.max(...weights);
+    const minW = Math.floor(Math.min(gMin, ...weights) - 1.5);
+    const maxW = Math.ceil(Math.max(gMax, ...weights) + 1.5);
 
     const xOf = (i) =>
       pts.length === 1
@@ -30,11 +33,12 @@ window.AG_CHARTS = (function () {
         : padL + (i / (pts.length - 1)) * (w - padL - padR);
     const yOf = (val) => padT + ((maxW - val) / (maxW - minW)) * (h - padT - padB);
 
-    const targetTopY = yOf(84.0);
-    const targetBotY = yOf(82.0);
+    const targetTopY = yOf(gMax);
+    const targetBotY = yOf(gMin);
     const targetBandH = Math.max(4, targetBotY - targetTopY);
 
-    const gridHtml = [82, 85, 88, 91]
+    const step = Math.max(1, Math.round((maxW - minW) / 4));
+    const gridHtml = [0, 1, 2, 3, 4].map((k) => minW + k * step)
       .filter((v) => v >= minW && v <= maxW)
       .map((v) => {
         const y = yOf(v).toFixed(1);
@@ -82,7 +86,7 @@ window.AG_CHARTS = (function () {
           fill="var(--accent-soft)" rx="4" />
         <line x1="${padL}" y1="${targetTopY.toFixed(1)}" x2="${w - padR}" y2="${targetTopY.toFixed(1)}"
           stroke="var(--accent)" stroke-dasharray="3 4" stroke-width="1" opacity="0.6" />
-        <text x="${w - padR}" y="${(targetTopY - 5).toFixed(1)}" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="600" font-family="Geist Mono, monospace">ZONA META 82–84 KG</text>
+        <text x="${w - padR}" y="${(targetTopY - 5).toFixed(1)}" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="600" font-family="Geist Mono, monospace">${(window.AG_DATA.ui && window.AG_DATA.ui.weightGoal) ? "ZONA META " + window.AG_DATA.ui.weightGoal.toUpperCase() : ""}</text>
         ${areaPath ? `<path d="${areaPath}" fill="url(#agAreaGrad)" />` : ""}
         ${coords.length > 1 ? `<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${linePoints}" />` : ""}
         ${dots}
@@ -171,6 +175,19 @@ window.AG_CHARTS = (function () {
             : ``}
         </div>
 
+        <div class="stage-tools-bar" id="body3dToolsBar">
+          <button type="button" class="stage-tool-btn active" data-body-mode="studio" title="Visual Estúdio Biométrico">Estúdio</button>
+          <button type="button" class="stage-tool-btn" data-body-mode="xray" title="Modo Raio-X Holográfico">Raio-X</button>
+          <button type="button" class="stage-tool-btn" data-body-mode="wire" title="Topologia Anatômica 3D">Malha</button>
+          <button type="button" class="stage-tool-btn active" id="btnBodyAutoSpin" title="Alternar rotação automática">↻ Girar</button>
+          <div class="stage-zoom-group">
+            <button type="button" class="stage-tool-btn" id="btnBodyZoomIn" title="Aproximar (Zoom +)">+</button>
+            <button type="button" class="stage-tool-btn" id="btnBodyZoomOut" title="Afastar (Zoom −)">−</button>
+          </div>
+        </div>
+
+        <div id="body3dHoverTip" class="stage-hover-tooltip"></div>
+
         <div id="body3dCanvasMount" style="width:100%; height:100%; position:relative;"></div>
 
         <div class="stage-cam-bar">
@@ -187,6 +204,22 @@ window.AG_CHARTS = (function () {
                 `<button type="button" class="cam-btn ${activeKey === key ? "active" : ""}" data-action="select-body-segment" data-seg="${key}">${lbl}</button>`
             )
             .join("")}
+        </div>
+      </div>
+
+
+      <div class="morph-control-card" id="bodyMorphCard">
+        <div class="morph-header">
+          <span class="morph-title">Simulador 3D · Recomposição Corporal</span>
+          <span class="morph-readout" id="bodyMorphReadout">Hoje</span>
+        </div>
+        <div class="morph-slider-row">
+          <input type="range" id="bodyMorphSlider" class="morph-slider" min="0" max="100" value="0" aria-label="Simular evolução corporal de Hoje para Meta" />
+          <button type="button" class="btn btn-outline btn-sm" id="btnBodyMorphPlay" style="min-width:84px;">▶ Animar</button>
+        </div>
+        <div class="morph-ends">
+          <span>HOJE</span>
+          <span>META${(window.AG_DATA.ui && window.AG_DATA.ui.weightGoal) ? " (" + window.AG_DATA.ui.weightGoal + ")" : ""}</span>
         </div>
       </div>
     `;

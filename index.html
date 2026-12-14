@@ -8,9 +8,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;650;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/styles.css?v=9" />
+  <link rel="stylesheet" href="css/styles.css?v=11" />
 </head>
-<body>
+<body class="is-locked">
   <div class="site-shell">
     <!-- TOP HEADER BAR (No cliché SaaS sidebar) -->
     <header class="top-nav">
@@ -57,13 +57,14 @@
         <div class="meta-right">
           <span class="db-pill" id="dbStatusPill" title="Onde seus dados são salvos">
             <span class="db-dot"></span>
-            <span id="dbStatusText">Sincronizando...</span>
+            <span id="dbStatusText">Conectando…</span>
           </span>
           <button class="link-btn" id="btnExportBackup" title="Baixar arquivo JSON de backup">Exportar JSON</button>
           <label class="link-btn" title="Importar backup JSON">
             Importar
             <input type="file" id="inputImportBackup" accept=".json" hidden />
           </label>
+          <button class="link-btn" id="btnSignOut" title="Sair da conta neste aparelho">Sair</button>
         </div>
       </div>
     </div>
@@ -72,6 +73,32 @@
     <main class="canvas-wrap" id="appContent">
       <!-- Renderizado via js/app.js -->
     </main>
+  </div>
+
+  <!-- LOGIN (nada de dados aparece antes daqui) -->
+  <div class="auth-gate" id="authGate" data-mode="loading" data-auth="signin">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">K-Health</span>
+      </div>
+      <p class="auth-loading" role="status">Carregando seus dados…</p>
+      <form class="auth-form" id="authForm" novalidate>
+        <h1 class="auth-title">Entrar</h1>
+        <p class="auth-sub">Seus dados ficam na sua conta e aparecem iguais no celular e no computador.</p>
+        <div class="field">
+          <label for="authEmail">E-mail</label>
+          <input type="email" id="authEmail" autocomplete="email" required inputmode="email" />
+        </div>
+        <div class="field">
+          <label for="authPassword">Senha</label>
+          <input type="password" id="authPassword" autocomplete="current-password" required minlength="8" />
+        </div>
+        <p class="auth-msg" id="authMsg" aria-live="polite"></p>
+        <button type="submit" class="btn btn-volt" id="authSubmit">Entrar</button>
+        <button type="button" class="link-btn auth-toggle" id="authToggle">Primeiro acesso? Criar conta</button>
+      </form>
+    </div>
   </div>
 
   <!-- FLOATING REST TIMER PILL -->
@@ -94,10 +121,13 @@
   <!-- SCRIPTS -->
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/loaders/GLTFLoader.js"></script>
-  <script defer src="js/data.js?v=9"></script>
-  <script defer src="js/storage.js?v=9"></script>
-  <script defer src="js/charts.js?v=9"></script>
-  <script defer src="js/body3d.js?v=9"></script>
-  <script defer src="js/app.js?v=9"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script defer src="js/data.js?v=11"></script>
+  <script defer src="js/cloud.js?v=11"></script>
+  <script defer src="js/storage.js?v=11"></script>
+  <script defer src="js/charts.js?v=11"></script>
+  <script defer src="js/body3d.js?v=11"></script>
+  <script defer src="js/app.js?v=11"></script>
 </body>
 </html>

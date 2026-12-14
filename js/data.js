@@ -1,19 +1,22 @@
 // ============================================================================
-// K-HEALTH | KIRYAN - BASE DE DADOS COMPLETA
+// K-HEALTH | DADOS PÚBLICOS (treinos, alimentos, temporada)
+// Dados de saúde (protocolo, exames, médica, metas, bioimpedância) NÃO ficam
+// aqui: vêm do Supabase depois do login (ver js/cloud.js) e são mesclados
+// neste objeto por AG_CLOUD.applyHealth().
 // ============================================================================
 
 window.AG_DATA = {
-  profile: {
-    name: "Kiryan Mello",
-    projectName: "K-Health",
-    subtitle: "Health, Recomposition & Performance",
-    doctor: "Dra. Cintia Sayuri Machado",
-    launchDate: "Novembro / 2026",
-    quarterLabel: "Nov/2026 – Fev/2027",
-    focus: "Recomposição Corporal Limpa: eliminar gordura do tronco (9,2 kg → ≤ 5,5 kg) preservando ≥ 68,0 kg de massa muscular.",
-    sleepTargetHours: 8,
-    caffeineCutoff: "14:00"
-  },
+  // preenchidos após o login
+  profile: { name: "", projectName: "K-Health", doctor: "", quarterLabel: "" },
+  ui: { protocolNotices: [] },
+  goals: [],
+  checkpoints: [],
+  bioimpedance: { date: "", segmental: [] },
+  exams: [],
+  medicalChecklist: [],
+  protocolSchedule: [],
+  weeklyInjectables: [],
+  baselineBiometrics: [],
 
   season2026: {
     source: "Saúde Huawei (baseline até 23/11/2026)",
@@ -27,114 +30,7 @@ window.AG_DATA = {
     monthlyMinutes: [340, 270, 460, 0, 70, 330, 780, 900, 1100, 730, 930, 0]
   },
 
-  goals: [
-    { id: "weight", label: "Peso Total", baseline: 90.5, current: 90.5, target: 83.0, targetText: "82,0 – 84,0 kg", unit: "kg", lowerIsBetter: true, strategy: "Déficit calórico limpo (~450–550 kcal/dia)" },
-    { id: "muscle", label: "Massa Muscular", baseline: 68.0, current: 68.0, target: 68.5, targetText: "≥ 68,0 kg", unit: "kg", lowerIsBetter: false, strategy: "Musculação 5x/sem + 175–185g proteína + Leucina > 3g" },
-    { id: "bodyfat", label: "Massa Gorda Total", baseline: 17.7, current: 17.7, target: 10.8, targetText: "10,0 – 11,5 kg (12–14%)", unit: "kg", lowerIsBetter: true, strategy: "Mounjaro + Spinning + Tonus Gym + Musculação" },
-    { id: "trunkfat", label: "Gordura do Tronco", baseline: 9.2, current: 9.2, target: 5.5, targetText: "≤ 5,5 kg (≤ 130%)", unit: "kg", lowerIsBetter: true, strategy: "Alvo primário pós-viagem" },
-    { id: "subcut", label: "Gordura Subcutânea", baseline: 14.0, current: 14.0, target: 11.5, targetText: "11,0 – 12,0%", unit: "%", lowerIsBetter: true, strategy: "Retornar abaixo do mínimo de Outubro (12,5%)" },
-    { id: "visceral", label: "Gordura Visceral", baseline: 6.0, current: 6.0, target: 5.0, targetText: "≤ 5,0", unit: "nível", lowerIsBetter: true, strategy: "Manter excelente perfil metabólico" },
-    { id: "tmb", label: "TMB (Basal)", baseline: 1942, current: 1942, target: 1950, targetText: "≥ 1950 kcal", unit: "kcal", lowerIsBetter: false, strategy: "Preservar taxa metabólica via massa magra" }
-  ],
 
-  checkpoints: [
-    { id: "m1", month: "Mês 1 — Dezembro/2026", target: "Gordura do Tronco < 8,0 kg | Peso ~87,5 kg", done: false },
-    { id: "m2", month: "Mês 2 — Janeiro/2027", target: "Gordura do Tronco < 6,5 kg | Peso ~85,0 kg | Massa Muscular ≥ 68,0 kg", done: false },
-    { id: "m3", month: "Mês 3 — Fevereiro/2027", target: "Meta Final | Peso 82,0 – 84,0 kg | BF 12–14% | Exames de Controle", done: false }
-  ],
-
-  bioimpedance: {
-    date: "20/11/2026",
-    device: "RelaxFit",
-    weight: 90.5,
-    bmi: 27.0,
-    bmiNote: "Classificado como Pré-obesidade pelo app; desconsiderar devido à alta massa muscular.",
-    leanMass: 72.9,
-    muscleMass: 68.0,
-    skeletalMusclePct: 46.3,
-    muscleRatePct: 75.1,
-    boneMass: 4.9,
-    waterPct: 59.0,
-    waterKg: 53.4,
-    proteinMass: 14.6,
-    proteinPct: 16.1,
-    bodyAge: 45,
-    bfPct: 19.6,
-    segmental: [
-      { region: "Braço Esquerdo", muscleKg: 4.2, musclePct: 114, fatKg: 0.9, fatPct: 130, primaryTarget: false },
-      { region: "Braço Direito", muscleKg: 4.3, musclePct: 115, fatKg: 0.9, fatPct: 126, primaryTarget: false },
-      { region: "Tronco", muscleKg: 31.7, musclePct: 106, fatKg: 9.2, fatPct: 193, primaryTarget: true },
-      { region: "Perna Esquerda", muscleKg: 12.1, musclePct: 116, fatKg: 2.8, fatPct: 148, primaryTarget: false },
-      { region: "Perna Direita", muscleKg: 12.1, musclePct: 116, fatKg: 2.7, fatPct: 147, primaryTarget: false }
-    ],
-    historyNotes: [
-      "Ago–Out/2026: Fase de maior definição pré-viagem (Subcutânea 12,5%, Visceral 5,0, Massa Gorda 15,0 kg).",
-      "Out–Nov/2026 (Viagem Alemanha/China/Vietnã): Acúmulo pontual de +2,7 kg de gordura focado no tronco.",
-      "Ganho Adaptativo Positivo: Massa Muscular subiu de 65,9 kg → 68,0 kg (+1,9 kg) e TMB de 1894 → 1942 kcal."
-    ]
-  },
-
-  exams: [
-    {
-      category: "Painel Hematológico & Ferro",
-      date: "11/12/2026",
-      status: "Atenção à Ferritina",
-      items: [
-        { name: "Hemoglobina", value: "15,6 g/dL (Ref: 13,0–17,0 | Set/26: 14,7 — faixa segura para TRT)", badge: "ok" },
-        { name: "Hematócrito", value: "45,2% (Ref: 40,0–50,0% | Set/26: 44,0% — seguro, seguir monitorando)", badge: "ok" },
-        { name: "Leucócitos & Plaquetas", value: "8.890 /µL e 373.000 /µL (Série branca e plaquetas normais)", badge: "ok" },
-        { name: "Ferritina Sérica", value: "36,1 ng/mL (Ref: 22–322 | Pico 139,5 em Set/26 foi pós-ferro IV; estoque caiu rápido — reavaliar c/ Dra. Cintia)", badge: "warn" }
-      ]
-    },
-    {
-      category: "Perfil Lipídico",
-      date: "11/12/2026",
-      status: "LDL Ótimo · HDL Baixo",
-      items: [
-        { name: "Colesterol Total", value: "120,0 mg/dL (Ref: < 190 | Menor marca do histórico vs. 157 em Set/26)", badge: "ok" },
-        { name: "LDL-C & Não-HDL", value: "LDL 68 mg/dL | Não-HDL 83 mg/dL (Excelente resposta à Rosuvastatina)", badge: "ok" },
-        { name: "Triglicérides & VLDL", value: "TG 73,0 mg/dL | VLDL 15 mg/dL (Melhor marca histórica; TG/HDL = 1,97)", badge: "ok" },
-        { name: "HDL - Colesterol", value: "37 mg/dL (Ref: > 40 | Queda 60 → 50 → 37: Testo suprafisiológica + corte de gorduras/azeite; CT/HDL 3,24 e LDL/HDL 1,84 seguem ótimos)", badge: "warn" }
-      ]
-    },
-    {
-      category: "Painel Hormonal",
-      date: "11/12/2026",
-      status: "Ajustar c/ Médica",
-      items: [
-        { name: "Testosterona Total", value: "1.346,4 ng/dL (Coleta 5 dias pós-Enantato = já perto do vale; dose suprafisiológica — avaliar ajuste c/ Dra. Cintia)", badge: "warn" },
-        { name: "Estradiol (E2)", value: "50,7 pg/mL (Ref: ≤ 39,8 | Relato de sono ruim/curto; avaliar redução da dose de Testo para baixar E2 e melhorar sono)", badge: "warn" },
-        { name: "LH & FSH", value: "LH 0,2 mUI/mL | FSH 0,5 mUI/mL (Eixo HPT suprimido — esperado na TRT exógena)", badge: "warn" },
-        { name: "DHT", value: "Resultado pendente no laboratório (Set/26: 481 pg/mL)", badge: "warn" }
-      ]
-    },
-    {
-      category: "Ultrassonografia de Abdome Total",
-      date: "Maio / 2026",
-      status: "Normal",
-      items: [
-        { name: "Fígado", value: "Dimensões normais, sem esteatose hepática", badge: "ok" },
-        { name: "Vesícula Biliar", value: "Paredes finas, sem cálculos", badge: "ok" },
-        { name: "Vias Biliares & Pâncreas", value: "Calibres normais e textura mantida", badge: "ok" },
-        { name: "Rins (D e E)", value: "Preservados, sem litíase ou hidronefrose", badge: "ok" },
-        { name: "Baço & Aorta Abdominal", value: "Sem alterações estruturais", badge: "ok" }
-      ]
-    }
-  ],
-
-  medicalChecklist: [
-    { id: "mc1", title: "Duplicidade de CoQ10", desc: "Definir entre CavaQ10 50 mg (alta absorção) vs. CoQ10 150 mg + Ômega 3.", done: false },
-    { id: "mc2", title: "Ferritina Pós-Ferro IV (139,5 → 36,1 ng/mL)", desc: "Pico de Set/26 foi do ferro endovenoso; estoque caiu em 3 meses com TRT + treinos. Avaliar manutenção oral/investigação com Dra. Cintia.", done: false },
-    { id: "mc8", title: "Ajuste de TRT, Sono Ruim & HDL 37", desc: "Coleta feita 5 dias pós-Enantato ainda deu 1.346 ng/dL (vale alto) + E2 50,7 + sono curto/ruim + HDL 37. Avaliar ajuste de dose/frequência com Dra. Cintia.", done: false },
-    { id: "mc9", title: "Conferir DHT Pendente (Laudo 11/12/2026)", desc: "Assim que o Frischmann liberar o DHT, registrar no painel e enviar à Dra. Cintia.", done: false },
-    { id: "mc3", title: "Separar Manipulado 1 (Sono)", desc: "Passar D3 5000UI + K2 + Complexo B para manhã/almoço e deixar Magnésio Glicinato puro (300–400mg) à noite.", done: false },
-    { id: "mc4", title: "Auditoria de Rótulos (Zinco & Mounjaro)", desc: "Confirmar Zinco 7 mg (vs. 0,7 mg) e Mounjaro 2,5 mg/sem (vs. 25 mg).", done: false },
-    { id: "mc5", title: "Avaliar Creatina Monohidratada (5g/dia)", desc: "Confirmar inclusão para blindar massa muscular em déficit com 7 dias de treino.", done: false },
-    { id: "mc6", title: "Monitoramento Pressórico (2x/sem)", desc: "Registrar PA em repouso 2x/semana pela sinergia Venvanse + TRT.", done: false },
-    { id: "mc7", title: "Cinética Venvanse + Mounjaro", desc: "Acompanhar se o esvaziamento gástrico lento atrasa o efeito matinal do Venvanse.", done: false }
-  ],
-
-  // 0 = Domingo, 1 = Segunda, ..., 6 = Sábado
   workouts: {
     1: {
       dayName: "Segunda-feira",
@@ -403,97 +299,5 @@ window.AG_DATA = {
     { id: "aveia-30", name: "Aveia em Flocos (30g)", meal: "Lanche", kcal: 115, protein: 4.2, carbs: 19, fat: 2.2, tag: "Carbo" },
     { id: "azeite-10", name: "Azeite de Oliva Extra Virgem (1 col. sopa / 10ml)", meal: "Almoço", kcal: 88, protein: 0, carbs: 0, fat: 10, tag: "Gordura" },
     { id: "salada-leg", name: "Salada Verde + Legumes Cozidos (à vontade)", meal: "Almoço", kcal: 55, protein: 2.5, carbs: 10, fat: 0.5, tag: "Fibras" }
-  ],
-
-  protocolSchedule: [
-    {
-      id: "p1",
-      time: "06:30 – 07:00",
-      period: "Ao Acordar (Jejum)",
-      title: "Venvanse 50 mg + Olmesartana 20 mg + Sertralina 50 mg",
-      category: "Medicação",
-      sleepImpact: "high",
-      note: "Tomar o mais cedo possível com 300 ml de água. Compensa o esvaziamento gástrico lento do Mounjaro e evita insônia à noite."
-    },
-    {
-      id: "p2",
-      time: "08:00",
-      period: "Café da Manhã",
-      title: "CoQ10 150 mg + Ômega 3 + Vit E + Maca 2 g + Feno-grego 2,8 g",
-      category: "Suplemento",
-      sleepImpact: "ok",
-      note: "Lipossolúveis exigem a gordura boa do café (ovos/azeite). Maca e CoQ10 dão disposição diurna sem prejudicar o sono."
-    },
-    {
-      id: "p3",
-      time: "12:30",
-      period: "Almoço",
-      title: "Vitamina C + Ferro Quelato (até revisão médica)",
-      category: "Suplemento",
-      sleepImpact: "ok",
-      note: "Aguardar 1h antes/depois sem café, chá, matcha ou leite. ATUALIZAÇÃO 11/12: ferritina caiu para 36,1 ng/mL — manter até revisão com a Dra. Cintia."
-    },
-    {
-      id: "p4",
-      time: "Até 13:30 – 14:00",
-      period: "Corte de Cafeína",
-      title: "Matcha 5 g (ou último café do dia)",
-      category: "Termogênico",
-      sleepImpact: "warn",
-      note: "ALERTA SONO: 5 g de Matcha têm 100–175 mg de cafeína. Não usar no shake após 14h para preservar sono profundo."
-    },
-    {
-      id: "p5",
-      time: "Pós-Treino",
-      period: "Janela Anabólica",
-      title: "Shake AntiGravity (300 ml leite + 15 g albumina + 20 g whey)",
-      category: "Hipertrofia",
-      sleepImpact: "ok",
-      note: "~35,5 g proteína + >3 g leucina (absorção trifásica). Se treinar após 14h, fazer SEM Matcha."
-    },
-    {
-      id: "p6",
-      time: "19:30 – 20:00",
-      period: "Jantar",
-      title: "Manipulado 1 (Mg 250mg + D3 5000UI + K2 + B) + Zinco Quelato 7 mg",
-      category: "Recuperação",
-      sleepImpact: "warn",
-      note: "Longe do Ferro. Se notar sono agitado pela D3/Complexo B, testar Manipulado 1 no almoço e pedir separação à Dra. Cintia."
-    },
-    {
-      id: "p7",
-      time: "21:30 – 22:00",
-      period: "Ceia / Pré-Sono",
-      title: "Rosuvastatina 10 mg",
-      category: "Medicação",
-      sleepImpact: "ok",
-      note: "Rotina fixa noturna para controle de LDL e proteção vascular; não interfere no sono."
-    },
-    {
-      id: "p8",
-      time: "22:30 – 23:00",
-      period: "Higiene do Sono",
-      title: "Quarto escuro/fresco, zero telas, alvo 7h30–8h",
-      category: "Sono",
-      sleepImpact: "high",
-      note: "Pico de GH, síntese proteica e controle de cortisol acontecem no sono profundo."
-    }
-  ],
-
-  weeklyInjectables: [
-    {
-      id: "inj-mounjaro",
-      name: "Mounjaro (Tirzepatida 2,5 mg SC)",
-      frequency: "1x por semana (dia fixo)",
-      suggestedDay: "Domingo à noite (pós-Tonus) ou Sexta à noite",
-      note: "Aplicar domingo à noite mantém energia estável no Spinning/Tonus e dá pico de saciedade na semana."
-    },
-    {
-      id: "inj-trt",
-      name: "Enantato de Testosterona (TRT)",
-      frequency: "Conforme prescrição da Dra. Cintia",
-      suggestedDay: "Manter dias fixos da semana",
-      note: "Regularidade evita picos/vales de Estradiol (E2), humor e qualidade do sono."
-    }
   ]
 };
