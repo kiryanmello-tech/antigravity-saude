@@ -375,8 +375,12 @@
                 </p>
               </div>
               <div class="hero-big-score">
-                <span class="eyebrow">SCORE DO DIA</span>
-                <div class="big-num big-num-volt">${dailyScore}%</div>
+                <div class="score-ring" style="--p:${dailyScore}" role="img" aria-label="Score do dia: ${dailyScore}%">
+                  <div class="score-ring-inner">
+                    <div class="big-num">${dailyScore}<small>%</small></div>
+                    <span class="eyebrow">score do dia</span>
+                  </div>
+                </div>
               </div>
             </div>
 
@@ -618,7 +622,7 @@
                                 ? doneSets.map((s) => `${s.weight}kg×${s.reps}`).join(" · ")
                                 : "Concluído";
                               return `
-                                <div style="background:var(--surface); padding:8px 10px; border-radius:6px; border:1px solid var(--border);">
+                                <div style="background:var(--surface); padding:10px 12px; border-radius:10px;">
                                   <div style="font-size:12px; font-weight:600;">${escapeHtml(ex.name)}</div>
                                   <div class="preset-macros" style="margin-top:2px;">${summary}</div>
                                 </div>
@@ -655,8 +659,8 @@
         <!-- SELETOR DUPLO: MODALIDADES LIVRES + PLANILHA SEMANAL -->
         <section class="panel stack-md">
           <div class="stack-sm">
-            <span class="eyebrow">MODALIDADES LIVRES — FAÇA EM QUALQUER DIA (SEM AMARRA DE CRONOGRAMA)</span>
-            <div class="chip-row">
+            <span class="eyebrow">Modalidades livres · qualquer dia</span>
+            <div class="chip-row chip-scroll">
               ${extraList
                 .map(
                   (ew) => `
@@ -672,8 +676,8 @@
           </div>
 
           <div class="stack-sm" style="padding-top:10px; border-top:1px solid var(--border);">
-            <span class="eyebrow">PLANILHA SEMANAL DE MUSCULAÇÃO & FIXOS</span>
-            <div class="chip-row">
+            <span class="eyebrow">Planilha semanal</span>
+            <div class="chip-row chip-scroll">
               ${dayOrder
                 .map((d) => {
                   const w = DATA.workouts[d];
@@ -1376,7 +1380,7 @@
                   <span class="eyebrow">${group.date.toUpperCase()}</span>
                   <div class="panel-title" style="font-size:15px;">${group.category}</div>
                 </div>
-                <span class="tag tag-ok">${group.status}</span>
+                <span class="tag ${/aten|ajust|acompanh|alert/i.test(group.status) ? "tag-warn" : "tag-ok"}">${group.status}</span>
               </div>
               ${group.items
                 .map(

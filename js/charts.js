@@ -40,7 +40,7 @@ window.AG_CHARTS = (function () {
         const y = yOf(v).toFixed(1);
         return `
           <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />
-          <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="var(--ink-3)" font-size="10" font-family="JetBrains Mono, monospace">${v}</text>
+          <text x="${padL - 8}" y="${Number(y) + 3.5}" text-anchor="end" fill="var(--ink-3)" font-size="11" font-family="Geist Mono, monospace">${v}</text>
         `;
       })
       .join("");
@@ -62,8 +62,8 @@ window.AG_CHARTS = (function () {
             <title>${shortDate}: ${Number(p.weight).toFixed(1)} kg</title>
             <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="var(--accent-soft)" />
             <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="var(--accent)" stroke="var(--bg)" stroke-width="2" />
-            <text x="${x.toFixed(1)}" y="${(y - 12).toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600" font-family="JetBrains Mono, monospace">${Number(p.weight).toFixed(1)}</text>
-            <text x="${x.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="var(--ink-2)" font-size="10" font-family="JetBrains Mono, monospace">${shortDate}</text>
+            <text x="${x.toFixed(1)}" y="${(y - 12).toFixed(1)}" text-anchor="middle" fill="var(--ink)" font-size="11" font-weight="600" font-family="Geist Mono, monospace">${Number(p.weight).toFixed(1)}</text>
+            <text x="${x.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="var(--ink-2)" font-size="11" font-family="Geist Mono, monospace">${shortDate}</text>
           </g>
         `;
       })
@@ -73,8 +73,8 @@ window.AG_CHARTS = (function () {
       <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
         <defs>
           <linearGradient id="agAreaGrad" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#6ee7b7" stop-opacity="0.22" />
-            <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0" />
+            <stop offset="0%" stop-color="var(--accent)" stop-opacity="0.22" />
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0" />
           </linearGradient>
         </defs>
         ${gridHtml}
@@ -82,7 +82,7 @@ window.AG_CHARTS = (function () {
           fill="var(--accent-soft)" rx="4" />
         <line x1="${padL}" y1="${targetTopY.toFixed(1)}" x2="${w - padR}" y2="${targetTopY.toFixed(1)}"
           stroke="var(--accent)" stroke-dasharray="3 4" stroke-width="1" opacity="0.6" />
-        <text x="${w - padR}" y="${(targetTopY - 5).toFixed(1)}" text-anchor="end" fill="var(--accent)" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">ZONA META 82–84 KG</text>
+        <text x="${w - padR}" y="${(targetTopY - 5).toFixed(1)}" text-anchor="end" fill="var(--accent)" font-size="11" font-weight="600" font-family="Geist Mono, monospace">ZONA META 82–84 KG</text>
         ${areaPath ? `<path d="${areaPath}" fill="url(#agAreaGrad)" />` : ""}
         ${coords.length > 1 ? `<polyline fill="none" stroke="var(--accent)" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" points="${linePoints}" />` : ""}
         ${dots}
@@ -113,7 +113,7 @@ window.AG_CHARTS = (function () {
         const y = yOf(v).toFixed(1);
         return `
           <line x1="${padL}" y1="${y}" x2="${w - padR}" y2="${y}" stroke="var(--border)" stroke-width="1" />
-          <text x="${padL - 7}" y="${Number(y) + 3.5}" text-anchor="end" fill="var(--ink-3)" font-size="9.5" font-family="JetBrains Mono, monospace">${v}</text>
+          <text x="${padL - 7}" y="${Number(y) + 3.5}" text-anchor="end" fill="var(--ink-3)" font-size="11" font-family="Geist Mono, monospace">${v}</text>
         `;
       })
       .join("");
@@ -130,8 +130,8 @@ window.AG_CHARTS = (function () {
           <g>
             <title>${labels[i]}: ${Math.round(val)} min</title>
             ${val > 0 ? `<rect x="${x}" y="${y}" width="${barW}" height="${barH.toFixed(1)}" rx="6" fill="${fill}" />` : ""}
-            ${val > 0 && (isCurrent || val === recordMin) ? `<text x="${cx.toFixed(1)}" y="${(Number(y) - 7).toFixed(1)}" text-anchor="middle" fill="${isCurrent ? "var(--accent)" : "var(--ink-2)"}" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">${Math.round(val)}</text>` : ""}
-            <text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="${isCurrent ? "var(--ink)" : "var(--ink-3)"}" font-size="9.5" font-weight="${isCurrent ? "600" : "500"}" font-family="JetBrains Mono, monospace">${labels[i]}</text>
+            ${val > 0 && (isCurrent || val === recordMin) ? `<text x="${cx.toFixed(1)}" y="${(Number(y) - 7).toFixed(1)}" text-anchor="middle" fill="${isCurrent ? "var(--accent)" : "var(--ink-2)"}" font-size="11" font-weight="600" font-family="Geist Mono, monospace">${Math.round(val)}</text>` : ""}
+            <text x="${cx.toFixed(1)}" y="${h - 8}" text-anchor="middle" fill="${isCurrent ? "var(--ink)" : "var(--ink-3)"}" font-size="11" font-weight="${isCurrent ? "600" : "500"}" font-family="Geist Mono, monospace">${labels[i]}</text>
           </g>
         `;
       })
@@ -141,18 +141,18 @@ window.AG_CHARTS = (function () {
       <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
         <defs>
           <linearGradient id="agBarActive" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#6ee7b7" />
-            <stop offset="100%" stop-color="#6ee7b7" stop-opacity="0.28" />
+            <stop offset="0%" stop-color="var(--accent)" />
+            <stop offset="100%" stop-color="var(--accent)" stop-opacity="0.28" />
           </linearGradient>
           <linearGradient id="agBarMuted" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#8f969c" stop-opacity="0.45" />
-            <stop offset="100%" stop-color="#8f969c" stop-opacity="0.12" />
+            <stop offset="0%" stop-color="var(--ink-3)" stop-opacity="0.45" />
+            <stop offset="100%" stop-color="var(--ink-3)" stop-opacity="0.12" />
           </linearGradient>
         </defs>
         ${gridLines}
         <line x1="${padL}" y1="${recordY.toFixed(1)}" x2="${w - padR}" y2="${recordY.toFixed(1)}"
           stroke="var(--sand)" stroke-dasharray="4 4" stroke-width="1.1" opacity="0.85" />
-        <text x="${w - padR}" y="${(recordY - 6).toFixed(1)}" text-anchor="end" fill="var(--sand)" font-size="9.5" font-weight="600" font-family="JetBrains Mono, monospace">RECORDE SET · ${recordMin} MIN</text>
+        <text x="${w - padR}" y="${(recordY - 6).toFixed(1)}" text-anchor="end" fill="var(--sand)" font-size="11" font-weight="600" font-family="Geist Mono, monospace">RECORDE SET · ${recordMin} MIN</text>
         ${bars}
       </svg>
     `;

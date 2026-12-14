@@ -32,11 +32,11 @@ window.AG_BODY3D = (function () {
 
   const CAMERA_PRESETS = {
     overview: { theta: 0.14,  phi: 1.48, radius: 3.65, tx: 0,     ty: 0.04,  tz: 0,    beacon: null,                         label: "3D · ARRASTE 360°" },
-    armR:     { theta: 1.38,  phi: 1.42, radius: 1.45, tx: 0.24,  ty: 0.28,  tz: 0.02, beacon: { x: 0.27,  y: 0.28, z: 0.02, color: 0x6ee7b7, r: 0.15 }, label: "BRAÇO DIREITO · 3D" },
-    armL:     { theta: -1.38, phi: 1.42, radius: 1.45, tx: -0.24, ty: 0.28,  tz: 0.02, beacon: { x: -0.27, y: 0.28, z: 0.02, color: 0x6ee7b7, r: 0.15 }, label: "BRAÇO ESQUERDO · 3D" },
-    trunk:    { theta: 0.34,  phi: 1.45, radius: 1.55, tx: 0,     ty: 0.16,  tz: 0.04, beacon: { x: 0,     y: 0.14, z: 0.04, color: 0xf46b52, r: 0.24 }, label: "TRONCO · ALVO 3D" },
-    legR:     { theta: 0.85,  phi: 1.54, radius: 1.72, tx: 0.12,  ty: -0.46, tz: 0,    beacon: { x: 0.13,  y: -0.44, z: 0.02, color: 0x6ee7b7, r: 0.18 }, label: "PERNA DIREITA · 3D" },
-    legL:     { theta: -0.85, phi: 1.54, radius: 1.72, tx: -0.12, ty: -0.46, tz: 0,    beacon: { x: -0.13, y: -0.44, z: 0.02, color: 0x6ee7b7, r: 0.18 }, label: "PERNA ESQUERDA · 3D" }
+    armR:     { theta: 1.38,  phi: 1.42, radius: 1.45, tx: 0.24,  ty: 0.28,  tz: 0.02, beacon: { x: 0.27,  y: 0.28, z: 0.02, color: 0xc6f36b, r: 0.15 }, label: "BRAÇO DIREITO · 3D" },
+    armL:     { theta: -1.38, phi: 1.42, radius: 1.45, tx: -0.24, ty: 0.28,  tz: 0.02, beacon: { x: -0.27, y: 0.28, z: 0.02, color: 0xc6f36b, r: 0.15 }, label: "BRAÇO ESQUERDO · 3D" },
+    trunk:    { theta: 0.34,  phi: 1.45, radius: 1.55, tx: 0,     ty: 0.16,  tz: 0.04, beacon: { x: 0,     y: 0.14, z: 0.04, color: 0xff7a59, r: 0.24 }, label: "TRONCO · ALVO 3D" },
+    legR:     { theta: 0.85,  phi: 1.54, radius: 1.72, tx: 0.12,  ty: -0.46, tz: 0,    beacon: { x: 0.13,  y: -0.44, z: 0.02, color: 0xc6f36b, r: 0.18 }, label: "PERNA DIREITA · 3D" },
+    legL:     { theta: -0.85, phi: 1.54, radius: 1.72, tx: -0.12, ty: -0.46, tz: 0,    beacon: { x: -0.13, y: -0.44, z: 0.02, color: 0xc6f36b, r: 0.18 }, label: "PERNA ESQUERDA · 3D" }
   };
 
   let isDragging = false;
@@ -59,12 +59,12 @@ window.AG_BODY3D = (function () {
     sc.add(key);
 
     // Fill light sutil
-    const fill = new THREE.DirectionalLight(0x6ee7b7, 0.45);
+    const fill = new THREE.DirectionalLight(0xc6f36b, 0.45);
     fill.position.set(-2.0, 1.2, 2.5);
     sc.add(fill);
 
     // Rim light esquerda (Sage Mint biométrico)
-    const rimL = new THREE.DirectionalLight(0x6ee7b7, 1.65);
+    const rimL = new THREE.DirectionalLight(0xc6f36b, 1.65);
     rimL.position.set(-2.6, 1.6, -2.0);
     sc.add(rimL);
 
@@ -74,7 +74,7 @@ window.AG_BODY3D = (function () {
     sc.add(rimR);
 
     // Luz térmica coral concentrada na região abdominal (Alvo Primário: Tronco)
-    trunkLight = new THREE.PointLight(0xf46b52, 3.4, 1.05, 1.6);
+    trunkLight = new THREE.PointLight(0xff7a59, 3.4, 1.05, 1.6);
     trunkLight.position.set(0, 0.14, 0.42);
     sc.add(trunkLight);
   }
@@ -86,7 +86,7 @@ window.AG_BODY3D = (function () {
 
     const r1 = new THREE.Mesh(
       new THREE.RingGeometry(0.42, 0.432, 64),
-      new THREE.MeshBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
+      new THREE.MeshBasicMaterial({ color: 0xc6f36b, transparent: true, opacity: 0.28, side: THREE.DoubleSide })
     );
     r1.rotation.x = -Math.PI / 2;
     g.add(r1);
@@ -99,7 +99,7 @@ window.AG_BODY3D = (function () {
     g.add(r2);
 
     const tickGeo = new THREE.PlaneGeometry(0.01, 0.08);
-    const tickMat = new THREE.MeshBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+    const tickMat = new THREE.MeshBasicMaterial({ color: 0xc6f36b, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
     for (let i = 0; i < 12; i++) {
       const a = (i / 12) * Math.PI * 2;
       const tick = new THREE.Mesh(tickGeo, tickMat);
@@ -116,7 +116,7 @@ window.AG_BODY3D = (function () {
     const THREE = window.THREE;
     const ring = new THREE.Mesh(
       new THREE.TorusGeometry(0.18, 0.006, 16, 48),
-      new THREE.MeshBasicMaterial({ color: 0x6ee7b7, transparent: true, opacity: 0.85 })
+      new THREE.MeshBasicMaterial({ color: 0xc6f36b, transparent: true, opacity: 0.85 })
     );
     ring.rotation.x = Math.PI / 2;
     ring.visible = false;
