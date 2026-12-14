@@ -1,5 +1,5 @@
 // ============================================================================
-// ANTIGRAVITY | REAL-TIME 3D WEBGL HUMAN BODY SCANNER (Three.js + GLTFLoader)
+// K-HEALTH | REAL-TIME 3D WEBGL HUMAN BODY SCANNER (Three.js + GLTFLoader)
 // Modelo humano real esculpido (Xbot.glb) · Órbita 360° · Raycasting · Zoom 3D
 // ============================================================================
 

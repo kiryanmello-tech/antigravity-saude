@@ -1,5 +1,5 @@
 // ============================================================================
-// ANTIGRAVITY | GRÁFICOS BIOMÉTRICOS DE ESTÚDIO (Eight Sleep / Oura Aesthetic)
+// K-HEALTH | GRÁFICOS BIOMÉTRICOS DE ESTÚDIO (Eight Sleep / Oura Aesthetic)
 // ============================================================================
 
 window.AG_CHARTS = (function () {

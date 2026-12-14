@@ -1,11 +1,11 @@
 // ============================================================================
-// PROJETO ANTIGRAVITY | KIRYAN - BASE DE DADOS COMPLETA
+// K-HEALTH | KIRYAN - BASE DE DADOS COMPLETA
 // ============================================================================
 
 window.AG_DATA = {
   profile: {
     name: "Kiryan Mello",
-    projectName: "Projeto AntiGravity",
+    projectName: "K-Health",
     subtitle: "Health, Recomposition & Performance",
     doctor: "Dra. Cintia Sayuri Machado",
     launchDate: "Novembro / 2026",

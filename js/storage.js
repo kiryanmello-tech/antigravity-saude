@@ -1,5 +1,5 @@
 // ============================================================================
-// ANTIGRAVITY OS | PERSISTÊNCIA HÍBRIDA (Arquivo JSON Local + localStorage)
+// K-HEALTH | PERSISTÊNCIA HÍBRIDA (Arquivo JSON Local + localStorage)
 // ============================================================================
 
 window.AG_STORAGE = (function () {
@@ -163,7 +163,7 @@ window.AG_STORAGE = (function () {
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `antigravity-kiryan-backup-${todayISO()}.json`;
+    a.download = `k-health-kiryan-backup-${todayISO()}.json`;
     document.body.appendChild(a);
     a.click();
     a.remove();

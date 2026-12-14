@@ -1,5 +1,5 @@
 // ============================================================================
-// ANTIGRAVITY | APLICAÇÃO PRINCIPAL (EDITORIAL ATHLETIC + TREINOS FLEXÍVEIS)
+// K-HEALTH | APLICAÇÃO PRINCIPAL (EDITORIAL ATHLETIC + TREINOS FLEXÍVEIS)
 // ============================================================================
 
 (function () {
@@ -32,7 +32,7 @@
   let restInterval = null;
 
   // Tema (Carbon Dark default / Swiss Paper Light)
-  const savedTheme = localStorage.getItem("ag_theme") || "dark";
+  const savedTheme = localStorage.getItem("kh_theme") || "light";
   document.documentElement.setAttribute("data-theme", savedTheme);
 
   function escapeHtml(str) {
@@ -209,7 +209,7 @@
       <section class="panel stack-md">
         <div class="panel-header" style="margin-bottom:0; flex-wrap:wrap;">
           <div>
-            <span class="eyebrow">SAÚDE HUAWEI + ANTIGRAVITY</span>
+            <span class="eyebrow">SAÚDE HUAWEI + K-HEALTH</span>
             <div class="panel-title">Temporada 2026</div>
             <div class="panel-sub">Atualiza automaticamente a cada treino salvo · Média ~589 kcal/sessão</div>
           </div>
@@ -1716,8 +1716,8 @@
     const cur = document.documentElement.getAttribute("data-theme") || "dark";
     const next = cur === "dark" ? "light" : "dark";
     document.documentElement.setAttribute("data-theme", next);
-    localStorage.setItem("ag_theme", next);
-    showToast(next === "dark" ? "Tema Carbono ativado" : "Tema Papel Suíço ativado");
+    localStorage.setItem("kh_theme", next);
+    showToast(next === "dark" ? "Tema escuro ativado" : "Tema claro ativado");
   });
 
   // Date Controls

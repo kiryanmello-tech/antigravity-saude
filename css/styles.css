@@ -1,5 +1,5 @@
 /* ==========================================================================
-   ANTIGRAVITY — design system v2
+   K-HEALTH — design system v2
    Grafite quente + um acento lima. Superfícies sólidas, sem vidro,
    sem caixa-dentro-de-caixa. Uma família (Geist) + Geist Mono só p/ números.
    ========================================================================== */
@@ -8,16 +8,16 @@
 [data-theme="dark"] {
   color-scheme: dark;
 
-  --bg: #0e0f11;
-  --surface: #16171a;
-  --surface-2: #1e2024;
-  --surface-3: #26292e;
-  --line: #24262b;
-  --line-strong: #363940;
+  --bg: #1b1d21;
+  --surface: #24272c;
+  --surface-2: #2c3036;
+  --surface-3: #363a41;
+  --line: #31353b;
+  --line-strong: #454950;
 
   --ink: #f1f1ee;
   --ink-2: #a8abb1;
-  --ink-3: #8a8e96;
+  --ink-3: #9a9ea6;
 
   --accent: #c6f36b;
   --accent-ink: #12160a;
@@ -33,7 +33,7 @@
   --amber-line: rgba(242, 184, 75, 0.32);
 
   --shadow-pop: 0 18px 48px rgba(0, 0, 0, 0.5);
-  --nav-bg: rgba(14, 15, 17, 0.86);
+  --nav-bg: rgba(27, 29, 33, 0.88);
 
   /* aliases usados pelo JS / SVG */
   --border: var(--line);
